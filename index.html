@@ -180,13 +180,13 @@ select{width:100%;min-height:48px;border-radius:12px;background:var(--deep);colo
 .pvgrid{display:flex;flex-wrap:wrap;gap:4px;padding:14px;background:linear-gradient(180deg,#123059,#0b1a38);border-radius:14px;min-height:60px}
 .pvgrid i{width:22px;height:32px;border-radius:3px;background:repeating-linear-gradient(0deg,#2b5fa8 0 7px,#9cc4ff55 7px 8px);border:1px solid #cfe0ff88}
 .det{list-style:none;padding:0;margin:16px 0}.det li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.det li b{white-space:nowrap;color:var(--ink)}.det li span{color:var(--mute)}
+.det li b{color:var(--ink);text-align:end}.det li span{flex:none}.det li span{color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:10px 0 16px}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 </style>
 <section class="band" id="calc"><div class="wrap">
   <h2>احسب منظومتك الشمسية</h2>
-  <p class="lead">جاوب على كم سؤال بسيط، وتطلع لك منظومتك كاملة ويَّا قائمة المواد.</p>
+  <p class="lead">جاوب على كم سؤال بسيط، وتطلع لك منظومتك: الإنفرتر والألواح والبطاريات.</p>
   <div class="cgrid">
     <div class="panel wiz" id="wiz">
       <div class="wtop"><span id="wcount">سؤال 1 من 6</span><div class="wbar"><i id="wbar"></i></div></div>
@@ -273,13 +273,11 @@ select{width:100%;min-height:48px;border-radius:12px;background:var(--deep);colo
       </div>
       <div class="pvgrid" id="pvgrid" aria-hidden="true"></div>
       <ul class="det" id="det"></ul>
-      <h3 class="bh">قائمة المواد</h3>
-      <div class="scroll"><table class="bom"><thead><tr><th>البند</th><th>الموديل</th><th>العدد</th></tr></thead><tbody id="bom"></tbody></table></div>
       <p class="warn" id="warn" hidden></p>
-      <p class="note">الحساب تقريبي على أساس 5.5 ساعة شمس فعّالة يومياً في العراق. أطوال الكيبلات وعدد القواعد والهياكل تُؤكَّد عند الكشف الموقعي.</p>
+      <p class="note">الحساب تقريبي على أساس 5.5 ساعة شمس فعّالة يومياً في العراق. فريقنا يأكد المنظومة والسعر عند الكشف.</p>
       <form id="of" class="of" name="orders" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
         <h3 class="bh">اطلب هذه المنظومة</h3>
-        <p class="note" style="margin-top:0">اكتب معلوماتك وتوصل قائمة المواد لقسم الطلبات بالشركة، ونتصل بك لتأكيد السعر وموعد الكشف.</p>
+        <p class="note" style="margin-top:0">اكتب معلوماتك وتوصل منظومتك لقسم الطلبات بالشركة، ونتصل بك لتأكيد السعر وموعد الكشف.</p>
         <input type="hidden" name="form-name" value="orders">
         <p hidden><label>لا تملأ هذا الحقل <input name="bot-field"></label></p>
         <input type="hidden" name="order_id" id="oid"><input type="hidden" name="summary" id="osum"><textarea name="system" id="osys" hidden></textarea>
@@ -540,11 +538,13 @@ function calc(){
  w.textContent=t.trim();
  $('r-inv').textContent=(inv.n>1?inv.n+'×':'')+inv.kw+' kW';$('r-pv').textContent=np;$('r-bt').textContent=pump?'—':nb;
  $('pvgrid').innerHTML='<i></i>'.repeat(Math.min(np,160));
+ const lab=n=>/إنفرتر/.test(n)?'الإنفرتر':/لوح/.test(n)?'الألواح':'البطاريات';
+ const sys=bom.filter(r=>/إنفرتر|لوح شمسي|بطارية/.test(r[0])&&!/قاعدة|كونترول|قاطع|كيبل/.test(r[0])).map(r=>[lab(r[0]),`${r[2]} × ${r[0].replace(/^(إنفرتر هايبرد|لوح شمسي|بطارية ليثيوم|بطارية)\s*/,'')}`]);
+ info=[...sys,...info];
  $('det').innerHTML=info.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('');
- $('bom').innerHTML=bom.map(r=>`<tr><td>${r[0]}</td><td class="md">${r[1]}</td><td class="q">${r[2]}</td></tr>`).join('');
- msg='مرحباً، أريد عرض سعر لهذه المنظومة:\n'+bom.map(r=>`- ${r[0]} (${r[1]}): ${r[2]}`).join('\n')+'\n'+info.map(r=>`${r[0]}: ${r[1]}`).join('\n');
+ msg='مرحباً، أريد عرض سعر لهذه المنظومة:\n'+info.map(r=>`- ${r[0]}: ${r[1]}`).join('\n');
  $('wa').href='https://wa.me/9647731192223?text='+encodeURIComponent(msg);
- $('osys').value=bom.map(r=>`${r[0]} | ${r[1]} | ${r[2]}`).join('\n')+'\n---\n'+info.map(r=>`${r[0]}: ${r[1]}`).join('\n');
+ $('osys').value=info.map(r=>`${r[0]}: ${r[1]}`).join('\n');
  $('osum').value=`${({amp:'حسب الأمبير',app:'حسب الأجهزة',pump:'مضخة'})[mode]} — إنفرتر ${$('r-inv').textContent}، ${np} لوح، ${pump?'بدون':nb} بطارية`;
 }
 $('of').addEventListener('submit',async e=>{
