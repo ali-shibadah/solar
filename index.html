@@ -78,7 +78,7 @@ nav a:hover{color:var(--ink);background:var(--deep)}
 .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:10px}
 .kinds a{display:block;text-decoration:none;text-align:center;background:#ffffff0d;border:1px solid #ffffff22;border-radius:18px;padding:18px 8px}
 .kinds b{display:block;color:var(--gr);font-size:clamp(19px,2.4vw,24px)}.kinds span{color:var(--mute)}
-.scene{width:100%;height:auto;display:block}
+.scene{width:100%;height:auto;display:block;border-radius:28px;border:1px solid #2a2f40;box-shadow:0 30px 80px #000a,0 0 90px #ef444426}
 @media(max-width:860px){.hgrid{grid-template-columns:1fr}.scene{max-width:440px;margin:auto}}
 </style>
 <section class="band hero dk" id="top"><div class="wrap hgrid">
@@ -95,20 +95,7 @@ nav a:hover{color:var(--ink);background:var(--deep)}
       <a href="#calc" data-go="pump"><b>جميع الأحجام</b><span>المضخات</span></a>
     </div>
   </div>
-  <svg class="scene" viewBox="0 0 440 380" role="img" aria-label="ألواح شمسية تحت الشمس">
-    <defs><linearGradient id="pv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b5fa8"/><stop offset="1" stop-color="#0f2a5a"/></linearGradient>
-    <radialGradient id="sun"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#ffc83d"/><stop offset="1" stop-color="#ffc83d00"/></radialGradient>
-    <pattern id="cell" width="22" height="16" patternUnits="userSpaceOnUse"><rect width="22" height="16" fill="url(#pv)"/><path d="M22 0V16M0 16H22" stroke="#9cc4ff55" stroke-width="1"/></pattern></defs>
-    <circle cx="330" cy="80" r="90" fill="url(#sun)"/><circle cx="330" cy="80" r="34" fill="#ffd45a"/>
-    <path d="M0 330 Q220 290 440 330 V380H0Z" fill="#1b1f2d"/>
-    <g transform="translate(40 170) skewX(-18)">
-      <rect x="40" y="0" width="330" height="120" rx="6" fill="url(#cell)" stroke="#cfe0ff" stroke-width="3"/>
-      <path d="M40 2 L370 2" stroke="#ffffff88" stroke-width="3"/>
-      <path d="M150 0V120M260 0V120M40 60H370" stroke="#cfe0ff" stroke-width="3"/>
-    </g>
-    <path d="M90 292 l-6 44 M380 292 l6 44 M235 292 v44" stroke="#8a97b8" stroke-width="6" stroke-linecap="round"/>
-    <g stroke="#ffd45a" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M300 150 l-24 26M340 156 l-6 30M260 138 l-34 18"/></g>
-  </svg>
+  <img class="scene" src="img/hero-panels.jpg" alt="ألواح AIKO الشمسية" width="750" height="520">
 </div></section>
 
 <style>
@@ -331,25 +318,27 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 12p
 
 <style>
 #products{background:var(--deep)}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-.prod svg{display:block;width:100%;height:150px;background:linear-gradient(160deg,#11141f,#14305a)}
+.prod .pi{background:#fff;height:230px;display:grid;place-items:center;padding:14px}.prod .pi img{max-width:100%;max-height:200px;object-fit:contain;transition:transform .4s}.prod:hover .pi img{transform:scale(1.05)}
 .prod div{padding:20px}.prod h3{font-size:21px;margin-bottom:10px}
 .prod ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
 .kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
 .kgrid div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}.kgrid b{display:block}.kgrid span{color:var(--mute);font-size:14px}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.kgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band" id="products"><div class="wrap">
   <h2>منتجاتنا</h2>
   <p class="lead">كل مكونات المنظومة من مكان واحد، مع التركيب والحمايات.</p>
   <div class="pgrid">
-    <article class="prod"><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="105" y="20" width="90" height="115" rx="12" fill="#e9eef8"/><rect x="120" y="38" width="60" height="30" rx="4" fill="#0b1026"/><text x="150" y="58" fill="#2ecc71" font-size="14" text-anchor="middle" font-family="sans-serif">5.0kW</text><circle cx="135" cy="90" r="5" fill="#2ecc71"/><circle cx="150" cy="90" r="5" fill="#ef4444"/><circle cx="165" cy="90" r="5" fill="#ffc83d"/></svg>
-      <div><h3>الإنفرترات</h3><ul><li>Solplanet هايبرد سنغل فيز 6 و8 و10 kW</li><li>Solplanet هايبرد ثري فيز من 8 إلى 30 kW</li><li>أون غريد من 6 حتى 150 kW</li><li>أجهزة مراقبة Ai-logger وAi-Hub</li></ul></div></article>
-    <article class="prod"><svg viewBox="0 0 300 150" aria-hidden="true"><g transform="translate(70 18) skewX(-12)"><rect width="170" height="110" rx="4" fill="url(#cell)" stroke="#cfe0ff" stroke-width="3"/></g></svg>
-      <div><h3>الألواح الشمسية</h3><ul><li>ألواح AIKO عالية الكفاءة</li><li>قدرات 645 و650 و660 واط</li><li>كيبلات KUKA وكونكترات MC4</li><li>حمايات PROJOY: قواطع ومانعات صواعق وبوكسات</li></ul></div></article>
-    <article class="prod"><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="100" y="22" width="100" height="112" rx="10" fill="#e9eef8"/><rect x="118" y="44" width="64" height="12" rx="6" fill="#0b1026"/><rect x="120" y="46" width="44" height="8" rx="4" fill="#2ecc71"/><path d="M152 72 l-14 26h14l-6 22 20-30h-14l8-18z" fill="#ef4444"/></svg>
-      <div><h3>البطاريات</h3><ul><li>Solplanet ليثيوم 5.12 kWh للسنغل فيز</li><li>داخلية IP20 وخارجية IP66</li><li>بطاريات Ai-HB للثري فيز (ماستر وسليف)</li><li>قابلة للتوسعة لاحقاً</li></ul></div></article>
+    <article class="prod"><div class="pi"><img src="img/inverter-hybrid.jpg" alt="إنفرتر Solplanet هايبرد" loading="lazy"></div>
+      <div><h3>إنفرترات هايبرد</h3><ul><li>Solplanet سنغل فيز 6 و8 و10 kW</li><li>Solplanet ثري فيز من 8 إلى 30 kW</li><li>شمس + بطارية + وطنية ومولدة</li><li>مراقبة المنظومة من الموبايل</li></ul></div></article>
+    <article class="prod"><div class="pi"><img src="img/inverter-3phase.jpg" alt="إنفرتر Solplanet أون غريد" loading="lazy"></div>
+      <div><h3>إنفرترات أون غريد</h3><ul><li>Solplanet من 6 حتى 150 kW</li><li>للمحلات والمعامل والمشاريع الكبيرة</li><li>تقلل فاتورة الكهرباء بالنهار</li><li>أجهزة مراقبة Ai-logger وAi-Hub</li></ul></div></article>
+    <article class="prod"><div class="pi"><img src="img/panel-aiko.jpg" alt="لوح AIKO الشمسي" loading="lazy"></div>
+      <div><h3>الألواح الشمسية</h3><ul><li>ألواح AIKO عالية الكفاءة</li><li>قدرات 645 و650 و660 واط</li><li>كيبلات KUKA وكونكترات MC4</li><li>حمايات PROJOY: قواطع ومانعات صواعق</li></ul></div></article>
+    <article class="prod"><div class="pi"><img src="img/battery.png" alt="بطاريات Solplanet ليثيوم" loading="lazy"></div>
+      <div><h3>البطاريات</h3><ul><li>Solplanet ليثيوم 5.12 kWh للسنغل فيز</li><li>داخلية IP20 وخارجية IP66</li><li>بطاريات Ai-HB للثري فيز</li><li>قابلة للتوسعة لاحقاً</li></ul></div></article>
   </div>
   <div class="kgrid">
     <div><b>المنازل</b><span>تشغيل البيت ليلاً ونهاراً والاستغناء عن المولدة</span></div>
