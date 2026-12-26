@@ -320,6 +320,8 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 12p
 #products{background:var(--deep)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.prod .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0;gap:0}.prod .gal::-webkit-scrollbar{display:none}.prod .gal img{flex:0 0 100%;width:100%;height:230px;max-height:none;padding:14px;object-fit:contain;scroll-snap-align:center;background:#fff}
+.dots{display:flex;justify-content:center;gap:6px;margin:-26px 0 10px;position:relative;z-index:2}.dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#11141f44;cursor:pointer}.dots button.on{background:#ef4444;width:22px;border-radius:6px}
 .prod .pi{background:#fff;height:230px;display:grid;place-items:center;padding:14px}.prod .pi img{max-width:100%;max-height:200px;object-fit:contain;transition:transform .4s}.prod:hover .pi img{transform:scale(1.05)}
 .prod div{padding:20px}.prod h3{font-size:21px;margin-bottom:10px}
 .prod ul{margin:0;padding-inline-start:18px;color:var(--mute);font-size:15px}
@@ -331,13 +333,13 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:10px 12p
   <h2>منتجاتنا</h2>
   <p class="lead">كل مكونات المنظومة من مكان واحد، مع التركيب والحمايات.</p>
   <div class="pgrid">
-    <article class="prod"><div class="pi"><img src="img/inverter-hybrid.jpg" alt="إنفرتر Solplanet هايبرد" loading="lazy"></div>
+    <article class="prod"><div class="pi gal" tabindex="0" aria-label="صور إنفرتر Solplanet هايبرد"><img src="img/inverter-hybrid.jpg" alt="إنفرتر Solplanet هايبرد 1" loading="lazy"><img src="img/inverter-hybrid-2.jpg" alt="إنفرتر Solplanet هايبرد 2" loading="lazy"></div><div class="dots" aria-hidden="true"></div>
       <div><h3>إنفرترات هايبرد</h3><ul><li>Solplanet سنغل فيز 6 و8 و10 kW</li><li>Solplanet ثري فيز من 8 إلى 30 kW</li><li>شمس + بطارية + وطنية ومولدة</li><li>مراقبة المنظومة من الموبايل</li></ul></div></article>
-    <article class="prod"><div class="pi"><img src="img/inverter-3phase.jpg" alt="إنفرتر Solplanet أون غريد" loading="lazy"></div>
+    <article class="prod"><div class="pi gal" tabindex="0" aria-label="صور إنفرتر Solplanet أون غريد"><img src="img/inverter-3phase.jpg" alt="إنفرتر Solplanet أون غريد 1" loading="lazy"><img src="img/inverter-ongrid-2.jpg" alt="إنفرتر Solplanet أون غريد 2" loading="lazy"><img src="img/inverter-ongrid-3.jpg" alt="إنفرتر Solplanet أون غريد 3" loading="lazy"></div><div class="dots" aria-hidden="true"></div>
       <div><h3>إنفرترات أون غريد</h3><ul><li>Solplanet من 6 حتى 150 kW</li><li>للمحلات والمعامل والمشاريع الكبيرة</li><li>تقلل فاتورة الكهرباء بالنهار</li><li>أجهزة مراقبة Ai-logger وAi-Hub</li></ul></div></article>
     <article class="prod"><div class="pi"><img src="img/panel-aiko.jpg" alt="لوح AIKO الشمسي" loading="lazy"></div>
       <div><h3>الألواح الشمسية</h3><ul><li>ألواح AIKO عالية الكفاءة</li><li>قدرات 645 و650 و660 واط</li><li>كيبلات KUKA وكونكترات MC4</li><li>حمايات PROJOY: قواطع ومانعات صواعق</li></ul></div></article>
-    <article class="prod"><div class="pi"><img src="img/battery.png" alt="بطاريات Solplanet ليثيوم" loading="lazy"></div>
+    <article class="prod"><div class="pi gal" tabindex="0" aria-label="صور بطاريات Solplanet ليثيوم"><img src="img/battery.png" alt="بطاريات Solplanet ليثيوم 1" loading="lazy"><img src="img/battery-2.jpg" alt="بطاريات Solplanet ليثيوم 2" loading="lazy"></div><div class="dots" aria-hidden="true"></div>
       <div><h3>البطاريات</h3><ul><li>Solplanet ليثيوم 5.12 kWh للسنغل فيز</li><li>داخلية IP20 وخارجية IP66</li><li>بطاريات Ai-HB للثري فيز</li><li>قابلة للتوسعة لاحقاً</li></ul></div></article>
   </div>
   <div class="kgrid">
@@ -554,6 +556,16 @@ $('of').addEventListener('submit',async e=>{
   m.className='omsg bad';m.textContent='تعذّر حفظ الطلب من هذا الرابط. اضغط «أرسل الطلب عبر واتساب» تحت وراح يوصل الطلب كامل بمعلوماتك.';
   $('wa').textContent='أرسل الطلب عبر واتساب';$('wa').className='btn pri';$('wa').style.cssText='width:100%;margin-top:12px';}
  $('osend').disabled=false;$('osend').textContent='أرسل الطلب للشركة';
+});
+
+document.querySelectorAll('.gal').forEach(g=>{const imgs=[...g.children],d=g.nextElementSibling;
+ d.innerHTML=imgs.map((_,i)=>`<button type="button" aria-label="صورة ${i+1}"${i?'':' class="on"'}></button>`).join('');d.removeAttribute('aria-hidden');
+ const bs=[...d.children],go=i=>imgs[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+ bs.forEach((b,i)=>b.onclick=()=>go(i));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=imgs.indexOf(e.target);bs.forEach((b,j)=>b.classList.toggle('on',j==i))}}),{root:g,threshold:[.6]});
+ imgs.forEach(im=>io.observe(im));
+ let t=setInterval(()=>{const i=bs.findIndex(b=>b.classList.contains('on'));go((i+1)%imgs.length)},3500);
+ ['pointerdown','touchstart','focus'].forEach(ev=>g.addEventListener(ev,()=>clearInterval(t),{passive:true}));
 });
 
 const SV=[['أنظمة كاميرات المراقبة','M3 7h13l5-3v12l-5-3H3z'],['إنذار الحريق','M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z'],['شبكات الاتصال الداخلي','M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01'],['البيت الذكي','M3 11l9-8 9 8v10H3zM9 21v-6h6v6'],
