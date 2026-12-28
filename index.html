@@ -564,9 +564,7 @@ document.querySelectorAll('.gal').forEach(g=>{const imgs=[...g.children],d=g.nex
  bs.forEach((b,i)=>b.onclick=()=>go(i));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=imgs.indexOf(e.target);bs.forEach((b,j)=>b.classList.toggle('on',j==i))}}),{root:g,threshold:[.6]});
  imgs.forEach(im=>io.observe(im));
- let vis=false;new IntersectionObserver(es=>vis=es[0].isIntersecting).observe(g);
- let t=setInterval(()=>{if(!vis||document.hidden)return;const i=bs.findIndex(b=>b.classList.contains('on'));go((i+1)%imgs.length)},3500);
- ['pointerdown','touchstart','focus'].forEach(ev=>g.addEventListener(ev,()=>clearInterval(t),{passive:true}));
+
 });
 
 const SV=[['أنظمة كاميرات المراقبة','M3 7h13l5-3v12l-5-3H3z'],['إنذار الحريق','M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z'],['شبكات الاتصال الداخلي','M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01'],['البيت الذكي','M3 11l9-8 9 8v10H3zM9 21v-6h6v6'],
